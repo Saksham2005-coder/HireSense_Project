@@ -56,6 +56,24 @@ def _is_quota_error(exc: Exception) -> bool:
     return any(s in msg for s in _QUOTA_STRINGS)
 
 
+def _get_hf_token() -> str:
+    """Read HuggingFace token fresh from .env to pick up runtime changes."""
+    import os
+    from pathlib import Path
+    # First try environment variable (already loaded)
+    token = os.environ.get("HUGGINGFACE_API_TOKEN", "").strip()
+    if token:
+        return token
+    # Fallback: read .env file directly
+    env_file = Path(__file__).parent.parent.parent / ".env"
+    if env_file.exists():
+        for line in env_file.read_text().splitlines():
+            if line.startswith("HUGGINGFACE_API_TOKEN="):
+                token = line.split("=", 1)[1].strip().strip('"').strip("'")
+                if token:
+                    return token
+    return settings.huggingface_api_token
+
 # ── HuggingFace fallback ────────────────────────────────────────────────────
 
 def _call_huggingface(prompt: str, max_tokens: int = 2000) -> str:
@@ -64,7 +82,8 @@ def _call_huggingface(prompt: str, max_tokens: int = 2000) -> str:
     Uses Mistral-7B-Instruct (free tier compatible).
     Returns raw text — caller is responsible for JSON parsing.
     """
-    if not settings.huggingface_api_token:
+    hf_token = _get_hf_token()
+    if not hf_token:
         raise RuntimeError("HuggingFace API token not configured and Gemini is unavailable")
 
     model_id = "mistralai/Mistral-7B-Instruct-v0.2"
@@ -79,18 +98,22 @@ def _call_huggingface(prompt: str, max_tokens: int = 2000) -> str:
         },
     }
 
+    logger.info(f"[HuggingFace] Calling {model_id} with token ending …{hf_token[-6:]}")
     with httpx.Client(timeout=90) as client:
         resp = client.post(
             url,
             json=payload,
-            headers={"Authorization": f"Bearer {settings.huggingface_api_token}"},
+            headers={"Authorization": f"Bearer {hf_token}"},
         )
+        if resp.status_code == 503:
+            raise RuntimeError(f"HuggingFace model loading (503) — try again in 30s")
         resp.raise_for_status()
         data = resp.json()
 
     if isinstance(data, list) and data:
         return data[0].get("generated_text", "")
     return str(data)
+
 
 
 # ── Core Gemini call ────────────────────────────────────────────────────────

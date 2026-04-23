@@ -22,17 +22,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   if (!mounted || !accessToken) {
     return (
-      <div className="min-h-screen bg-cl-bg flex items-center justify-center">
+      <div className="min-h-screen bg-[#F7F5F0] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-10 h-10 border-2 border-cl-primary border-t-transparent rounded-full animate-spin" />
-          <p className="text-cl-muted text-sm">Loading...</p>
+          <div className="w-10 h-10 border-2 border-teal-600 border-t-transparent rounded-full animate-spin" />
+          <p className="text-[#78716C] text-sm">Loading...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen bg-cl-bg">
+    <div className="flex min-h-screen bg-[#F7F5F0]">
       <Sidebar />
       <main className="flex-1 overflow-y-auto">
         {children}

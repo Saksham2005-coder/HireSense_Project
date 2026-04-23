@@ -2,32 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @layer base {
   :root {
-    --background: 240 20% 4%;
-    --foreground: 210 40% 98%;
-    --card: 240 17% 7%;
-    --card-foreground: 210 40% 98%;
-    --popover: 240 17% 7%;
-    --popover-foreground: 210 40% 98%;
-    --border: 240 12% 16%;
-    --input: 240 12% 16%;
-    --primary: 239 84% 67%;
+    /* Warm linen background */
+    --background: 40 30% 96%;
+    --foreground: 30 15% 12%;
+
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 30 15% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 15% 12%;
+
+    /* Rich teal primary */
+    --primary: 174 72% 32%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 12% 16%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 240 12% 16%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 240 12% 16%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 210 40% 98%;
-    --ring: 239 84% 67%;
+
+    --secondary: 40 20% 92%;
+    --secondary-foreground: 30 15% 25%;
+
+    --muted: 40 20% 92%;
+    --muted-foreground: 30 10% 48%;
+
+    --accent: 40 20% 90%;
+    --accent-foreground: 30 15% 20%;
+
+    --destructive: 350 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 36 20% 87%;
+    --input: 36 20% 87%;
+    --ring: 174 72% 32%;
     --radius: 0.75rem;
-    --success: 142 71% 45%;
-    --warning: 38 92% 50%;
+
+    --success: 158 64% 38%;
+    --warning: 35 92% 48%;
   }
 }
 
@@ -37,12 +49,12 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground antialiased;
     font-family: 'Inter', system-ui, sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Sora', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
   code, pre, .font-mono {
@@ -51,83 +63,98 @@
 }
 
 @layer utilities {
+  /* Glow effects — warm tones */
   .glow-primary {
-    box-shadow: 0 0 20px rgba(99, 102, 241, 0.15),
-                0 0 60px rgba(99, 102, 241, 0.08);
+    box-shadow: 0 0 24px rgba(13, 148, 136, 0.18),
+                0 0 60px rgba(13, 148, 136, 0.08);
   }
-
   .glow-success {
-    box-shadow: 0 0 20px rgba(34, 197, 94, 0.15),
-                0 0 60px rgba(34, 197, 94, 0.08);
+    box-shadow: 0 0 24px rgba(16, 185, 129, 0.18),
+                0 0 60px rgba(16, 185, 129, 0.08);
   }
-
   .glow-warning {
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.15),
+    box-shadow: 0 0 24px rgba(245, 158, 11, 0.18),
                 0 0 60px rgba(245, 158, 11, 0.08);
   }
-
   .glow-danger {
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.15),
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.18),
                 0 0 60px rgba(239, 68, 68, 0.08);
   }
 
+  /* Glassmorphism — warm tint */
   .glass {
-    background: rgba(17, 17, 24, 0.6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 253, 248, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 
+  /* Warm gradient mesh for hero */
   .gradient-mesh {
     background:
-      radial-gradient(at 20% 20%, rgba(99, 102, 241, 0.12) 0, transparent 50%),
-      radial-gradient(at 80% 80%, rgba(139, 92, 246, 0.08) 0, transparent 50%),
-      radial-gradient(at 50% 50%, rgba(59, 130, 246, 0.06) 0, transparent 50%);
+      radial-gradient(at 15% 25%, rgba(13, 148, 136, 0.10) 0, transparent 50%),
+      radial-gradient(at 85% 15%, rgba(245, 158, 11, 0.08) 0, transparent 50%),
+      radial-gradient(at 50% 80%, rgba(16, 185, 129, 0.06) 0, transparent 50%);
   }
 
+  /* Animations */
   .animate-score-ring {
     animation: score-fill 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
-
   .animate-slide-up {
     animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
-
   .animate-fade-in {
-    animation: fade-in 0.4s ease-out forwards;
+    animation: fade-in 0.45s ease-out forwards;
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Card hover lift */
+  .card-hover {
+    @apply transition-all duration-250 ease-out;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(15, 118, 110, 0.10), 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  /* Surface */
+  .surface {
+    @apply bg-white border border-stone-200/80 rounded-2xl;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.03);
   }
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+/* Scrollbar — warm tone */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: hsl(240 12% 20%);
+  background: hsl(36 20% 78%);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(240 12% 30%);
+  background: hsl(36 20% 65%);
 }
 
+/* Keyframes */
 @keyframes score-fill {
   from { stroke-dashoffset: 283; }
 }
-
 @keyframes slide-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes fade-in {
   from { opacity: 0; }
-  to { opacity: 1; }
+  to   { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(13, 148, 136, 0.15); }
+  50%       { box-shadow: 0 0 40px rgba(13, 148, 136, 0.30); }
 }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.15); }
-  50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.3); }
-}

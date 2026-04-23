@@ -41,14 +41,17 @@ const config: Config = {
         },
         success: "hsl(var(--success))",
         warning: "hsl(var(--warning))",
-        surface: "#111118",
-        "cl-bg": "#0a0a0f",
-        "cl-border": "#1e1e2e",
-        "cl-primary": "#6366f1",
-        "cl-success": "#22c55e",
-        "cl-warning": "#f59e0b",
-        "cl-danger": "#ef4444",
-        "cl-muted": "#64748b",
+        // Semantic tokens
+        surface: "#FFFFFF",
+        "cl-bg": "#F7F5F0",
+        "cl-border": "#E5E1D8",
+        "cl-primary": "#0F766E",       // teal-700
+        "cl-primary-light": "#14B8A6", // teal-500
+        "cl-success": "#059669",       // emerald-600
+        "cl-warning": "#D97706",       // amber-600
+        "cl-danger": "#E11D48",        // rose-600
+        "cl-muted": "#78716C",         // warm stone
+        "cl-surface-2": "#F0EDE6",     // slightly darker warm surface
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -58,7 +61,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Sora", "system-ui", "sans-serif"],
+        display: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
       animation: {
